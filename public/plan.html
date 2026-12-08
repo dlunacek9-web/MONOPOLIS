@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MONOPOLIS: plán projektu</title>
+    <!--
+      Živý plán projektu. Data se načítají z docs/plan.json a docs/ROADMAP.md:
+      nejdřív lokálně (npm run dev), jinak z větve main na GitHubu.
+      Stačí upravit ty dva soubory a pushnout, stránka se změní sama.
+    -->
+    <style>
+      :root {
+        --bg: #14110f;
+        --panel: #1e1a17;
+        --panel2: #26211d;
+        --line: #3a322b;
+        --text: #efe6d8;
+        --muted: #a89a88;
+        --gold: #e0b252;
+        --green: #6fbf73;
+        --red: #e0675a;
+        --opus: #c08cff;
+        --sonnet: #5fb4ff;
+        --haiku: #6fd6b4;
+        --daniel: #ffb45f;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text);
+        font:
+          15px/1.45 system-ui,
+          -apple-system,
+          'Segoe UI',
+          sans-serif;
+      }
+      header {
+        padding: 28px 40px 22px;
+        border-bottom: 1px solid var(--line);
+        background: linear-gradient(180deg, #221c17, var(--bg));
+      }
+      .brand {
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        color: var(--gold);
+        font-size: 13px;
+      }
+      h1 {
+        margin: 4px 0 14px;
+        font-size: 30px;
+      }
+      .progress {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        max-width: 720px;
+      }
+      .bar {
+        flex: 1;
+        height: 12px;
+        background: var(--panel2);
+        border-radius: 6px;
+        overflow: hidden;
+      }
+      .bar > i {
+        display: block;
+        height: 100%;
+        background: linear-gradient(90deg, var(--green), var(--gold));
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 13px;
+        margin-top: 8px;
+      }
+      main {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) 340px;
+        gap: 32px;
+        padding: 28px 40px 60px;
+        max-width: 1400px;
+      }
+      @media (max-width: 1000px) {
+        main {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Časová osa */
+      .timeline {
+        position: relative;
+        padding-left: 34px;
+      }
+      .timeline::before {
+        content: '';
+        position: absolute;
+        left: 11px;
+        top: 6px;
+        bottom: 6px;
+        width: 2px;
+        background: var(--line);
+      }
+      .step {
+        position: relative;
+        margin-bottom: 14px;
+      }
+      .dot {
+        position: absolute;
+        left: -34px;
+        top: 14px;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 13px;
+        font-weight: 800;
+        background: var(--panel2);
+        border: 2px solid var(--line);
+      }
+      .hotovo .dot {
+        background: var(--green);
+        border-color: var(--green);
+        color: #102010;
+      }
+      .aktivni .dot {
+        background: var(--gold);
+        border-color: var(--gold);
+        color: #2a1d00;
+        box-shadow: 0 0 0 6px #e0b25233;
+      }
+      .kontrola .dot {
+        border-radius: 4px;
+        transform: rotate(45deg);
+      }
+      .kontrola .dot span {
+        transform: rotate(-45deg);
+      }
+      .card {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px 18px;
+      }
+      .aktivni .card {
+        border-color: var(--gold);
+      }
+      .kontrola .card,
+      .plan .card {
+        border-style: dashed;
+      }
+      .hotovo .card {
+        padding: 9px 16px;
+        background: transparent;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+      }
+      .title {
+        font-weight: 750;
+        font-size: 16px;
+      }
+      .hotovo .title {
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .tag {
+        font-size: 11px;
+        padding: 2px 8px;
+        border-radius: 99px;
+        background: var(--panel2);
+        color: var(--muted);
+        border: 1px solid var(--line);
+        white-space: nowrap;
+      }
+      .tag.state-aktivni {
+        color: var(--gold);
+        border-color: var(--gold);
+      }
+      .tag.state-kontrola {
+        color: var(--red);
+        border-color: var(--red);
+      }
+      .tag.state-plan {
+        color: var(--sonnet);
+        border-color: var(--sonnet);
+      }
+      .model {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 99px;
+        color: #111;
+        white-space: nowrap;
+      }
+      .model.opus {
+        background: var(--opus);
+      }
+      .model.sonnet {
+        background: var(--sonnet);
+      }
+      .model.haiku {
+        background: var(--haiku);
+      }
+      .who {
+        font-size: 11px;
+        font-weight: 700;
+        padding: 2px 8px;
+        border-radius: 99px;
+        white-space: nowrap;
+        border: 1px solid;
+      }
+      .who.ai {
+        color: var(--text);
+        border-color: var(--line);
+      }
+      .who.daniel {
+        color: var(--daniel);
+        border-color: var(--daniel);
+      }
+      .who.spolu {
+        color: var(--gold);
+        border-color: var(--gold);
+      }
+      .count {
+        margin-left: auto;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .goal {
+        color: var(--muted);
+        margin: 6px 0 8px;
+      }
+      ul.tasks {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+      }
+      ul.tasks li {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding: 4px 0;
+        border-top: 1px solid #2c2621;
+      }
+      ul.tasks li:first-child {
+        border-top: 0;
+      }
+      ul.tasks li .txt {
+        flex: 1;
+      }
+      ul.tasks li.done .txt {
+        color: var(--muted);
+        text-decoration: line-through;
+      }
+      .box {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        border: 2px solid var(--line);
+        flex: none;
+      }
+      li.done .box {
+        background: var(--green);
+        border-color: var(--green);
+      }
+      .sub {
+        margin-top: 10px;
+        padding: 10px 12px;
+        background: var(--panel2);
+        border-radius: 10px;
+      }
+      .sub.done {
+        opacity: 0.55;
+      }
+      .sub .why {
+        color: var(--muted);
+        font-size: 13px;
+        margin: 2px 0 6px;
+      }
+      .rm {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 6px;
+      }
+      .rm span {
+        display: inline-block;
+        margin-right: 10px;
+      }
+      .rm span.ok::before {
+        content: '✓ ';
+        color: var(--green);
+      }
+      .rm span.no::before {
+        content: '○ ';
+      }
+
+      /* Pravý panel */
+      aside > section {
+        background: var(--panel);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 14px 16px;
+        margin-bottom: 16px;
+      }
+      aside h2 {
+        font-size: 13px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin: 0 0 10px;
+      }
+      .now {
+        border-color: var(--gold) !important;
+      }
+      .now .big {
+        font-size: 17px;
+        font-weight: 750;
+        margin-bottom: 4px;
+      }
+      #legend > div {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin-bottom: 8px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .legend .model,
+      .legend .who {
+        margin-top: 1px;
+      }
+      .commits div {
+        font-size: 13px;
+        padding: 5px 0;
+        border-top: 1px solid #2c2621;
+      }
+      .commits div:first-child {
+        border-top: 0;
+      }
+      .commits time {
+        color: var(--muted);
+        font-size: 11px;
+        display: block;
+      }
+      .err {
+        color: var(--red);
+        padding: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="brand">MONOPOLIS</div>
+      <h1>Plán projektu</h1>
+      <div class="progress">
+        <div class="bar"><i id="bar" style="width: 0"></i></div>
+        <strong id="pct">…</strong>
+      </div>
+      <div class="meta" id="meta">Načítám plán…</div>
+    </header>
+    <main>
+      <div class="timeline" id="timeline"></div>
+      <aside>
+        <section class="now" id="now"></section>
+        <section>
+          <h2>Úkoly pro Daniela</h2>
+          <div id="daniel"></div>
+        </section>
+        <section class="legend">
+          <h2>Který model na co</h2>
+          <div id="legend"></div>
+        </section>
+        <section class="commits">
+          <h2>Poslední změny v repu</h2>
+          <div id="commits">…</div>
+        </section>
+      </aside>
+    </main>
+    <script>
+      const REPO = 'dlunacek9-web/MONOPOLIS';
+      const RAW = `https://raw.githubusercontent.com/${REPO}/main/`;
+
+      // Lokálně (npm run dev) bere soubory z disku, na GitHub Pages z větve main.
+      async function load(path, asJson) {
+        for (const url of [`./${path}`, RAW + path]) {
+          try {
+            const r = await fetch(url, { cache: 'no-store' });
+            if (!r.ok) continue;
+            const text = await r.text();
+            if (asJson) return JSON.parse(text);
+            if (text.trim().startsWith('<')) continue; // dev server vrátil index.html
+            return text;
+          } catch {
+            /* zkus další zdroj */
+          }
+        }
+        throw new Error('Nepodařilo se načíst ' + path);
+      }
+
+      // ROADMAP.md: { "Fáze 1 — Pravidla a boti": [{ text, done }] }
+      function parseRoadmap(md) {
+        const out = {};
+        let cur = null;
+        for (const line of md.split('\n')) {
+          const h = line.match(/^##\s+(.*)/);
+          if (h) {
+            cur = h[1].trim();
+            out[cur] = [];
+            continue;
+          }
+          const c = line.match(/^-\s+\[( |x|X)\]\s+(.*)/);
+          if (c && cur) out[cur].push({ done: c[1] !== ' ', text: c[2].replace(/`/g, '') });
+        }
+        return out;
+      }
+
+      const esc = (s) =>
+        String(s).replace(
+          /[&<>"]/g,
+          (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c],
+        );
+      let PLAN;
+      const modelChip = (m) =>
+        m ? `<span class="model ${m}">${esc(PLAN.modely[m].nazev)}</span>` : '';
+      const whoChip = (w) => `<span class="who ${w}">${esc(PLAN.lide[w])}</span>`;
+
+      function taskLi(t, done) {
+        return `<li class="${done ? 'done' : ''}"><span class="box"></span><span class="txt">${esc(t.text)}</span>${whoChip(t.kdo)}${modelChip(t.model)}</li>`;
+      }
+
+      function render(plan, roadmap) {
+        PLAN = plan;
+        const heads = Object.keys(roadmap);
+        let all = 0,
+          done = 0;
+        for (const h of heads)
+          for (const i of roadmap[h]) {
+            all++;
+            if (i.done) done++;
+          }
+
+        // Stav každé fáze: z roadmapy, nebo z pole "stav" u kontrol a plánů.
+        const steps = plan.faze.map((f) => {
+          let items = [],
+            stav = f.stav || 'ceka';
+          if (f.roadmap) {
+            const h = heads.find((x) => x.startsWith(f.roadmap));
+            items = h ? roadmap[h] : [];
+            const d = items.filter((i) => i.done).length;
+            stav = items.length && d === items.length ? 'hotovo' : d > 0 ? 'aktivni' : 'ceka';
+          } else if (f.ukoly.every((u) => u.hotovo)) stav = 'hotovo';
+          return { ...f, items, stav };
+        });
+        // Když nic neběží, aktivní je první nehotový krok.
+        if (!steps.some((s) => s.stav === 'aktivni')) {
+          const n = steps.find((s) => s.stav !== 'hotovo');
+          if (n) n.stav = 'aktivni';
+        }
+        const current = steps.find((s) => s.stav === 'aktivni');
+
+        const pct = Math.round((done / all) * 100);
+        document.getElementById('bar').style.width = pct + '%';
+        document.getElementById('pct').textContent = pct + ' %';
+        document.getElementById('meta').textContent =
+          `${done} z ${all} bodů roadmapy hotovo · ${steps.filter((s) => s.stav === 'hotovo').length} z ${steps.length} kroků plánu · plán upraven ${plan.aktualizovano}`;
+
+        const tl = document.getElementById('timeline');
+        tl.innerHTML = steps
+          .map((s, idx) => {
+            const typ = s.typ || 'faze';
+            const isDone = s.stav === 'hotovo';
+            const icon = isDone
+              ? '✓'
+              : typ === 'kontrola'
+                ? '!'
+                : typ === 'plan'
+                  ? '✎'
+                  : typ === 'odevzdani'
+                    ? '★'
+                    : idx;
+            const stateTag =
+              typ === 'kontrola'
+                ? '<span class="tag state-kontrola">kontrola</span>'
+                : typ === 'plan'
+                  ? '<span class="tag state-plan">nový plán</span>'
+                  : s.stav === 'aktivni'
+                    ? '<span class="tag state-aktivni">právě teď</span>'
+                    : '';
+            const d = s.items.filter((i) => i.done).length;
+            const count = s.items.length ? `<span class="count">${d}/${s.items.length}</span>` : '';
+            const head = `<div class="row"><span class="title">${esc(s.nazev)}</span>${stateTag}${s.oblast ? `<span class="tag">${esc(s.oblast)}</span>` : ''}${modelChip(s.model)}${count}</div>`;
+            if (isDone) {
+              return `<div class="step hotovo ${typ}"><div class="dot"><span>${icon}</span></div><div class="card">${head}</div></div>`;
+            }
+            let body = `<div class="goal">${esc(s.cil)}</div>`;
+            if (s.poradi) {
+              body += s.poradi
+                .map((p) => {
+                  const ri = s.items.find((i) => i.text.includes(p.roadmapPolozka));
+                  const pd = !!(ri && ri.done);
+                  return `<div class="sub ${pd ? 'done' : ''}"><div class="row"><strong>${esc(p.nazev)}</strong>${modelChip(p.model)}${pd ? '<span class="tag">hotovo</span>' : ''}</div>
+                <div class="why">${esc(p.proc)}</div>
+                <ul class="tasks">${p.ukoly.map((t) => taskLi(t, pd)).join('')}</ul></div>`;
+                })
+                .join('');
+            } else {
+              body += `<ul class="tasks">${s.ukoly.map((t) => taskLi(t, !!t.hotovo)).join('')}</ul>`;
+            }
+            return `<div class="step ${s.stav} ${typ}"><div class="dot"><span>${icon}</span></div><div class="card">${head}${body}</div></div>`;
+          })
+          .join('');
+
+        // Teď na řadě
+        const nextTask =
+          current &&
+          (current.poradi ? current.poradi.flatMap((p) => p.ukoly) : current.ukoly).find(
+            (u) => !u.hotovo,
+          );
+        document.getElementById('now').innerHTML = current
+          ? `<h2>Teď na řadě</h2><div class="big">${esc(current.nazev)}</div><div class="goal">${esc(current.cil)}</div>${nextTask ? `<div class="row"><span>➜ ${esc(nextTask.text)}</span>${whoChip(nextTask.kdo)}${modelChip(nextTask.model)}</div>` : ''}`
+          : '<h2>Hotovo</h2><div class="big">Všechno odškrtnuto 🎉</div>';
+
+        // Danielovy otevřené úkoly v pořadí plánu
+        const mine = [];
+        for (const s of steps) {
+          if (s.stav === 'hotovo') continue;
+          const list = s.poradi ? s.poradi.flatMap((p) => p.ukoly) : s.ukoly;
+          for (const u of list)
+            if ((u.kdo === 'daniel' || u.kdo === 'spolu') && !u.hotovo)
+              mine.push({ ...u, kde: s.nazev });
+        }
+        document.getElementById('daniel').innerHTML = `<ul class="tasks">${mine
+          .slice(0, 8)
+          .map(
+            (u) =>
+              `<li><span class="box"></span><span class="txt">${esc(u.text)}<br><small style="color:var(--muted)">${esc(u.kde)}</small></span></li>`,
+          )
+          .join('')}</ul>`;
+
+        document.getElementById('legend').innerHTML =
+          Object.entries(plan.modely)
+            .map(([k, m]) => `<div>${modelChip(k)}<span>${esc(m.kdy)}</span></div>`)
+            .join('') +
+          `<div>${whoChip('daniel')}<span>Testuje, rozhoduje o vzhledu a zábavě, natáčí video.</span></div>` +
+          `<div><span class="tag state-kontrola">kontrola</span><span>Zastavit se, otestovat, projít kód.</span></div>` +
+          `<div><span class="tag state-plan">nový plán</span><span>Rozpadnout další část na přesné úkoly.</span></div>`;
+      }
+
+      async function commits() {
+        const el = document.getElementById('commits');
+        try {
+          const r = await fetch(`https://api.github.com/repos/${REPO}/commits?per_page=5`);
+          if (!r.ok) throw 0;
+          const list = await r.json();
+          el.innerHTML = list
+            .map(
+              (c) =>
+                `<div>${esc(c.commit.message.split('\n')[0])}<time>${new Date(c.commit.author.date).toLocaleDateString('cs-CZ')}</time></div>`,
+            )
+            .join('');
+        } catch {
+          el.textContent = 'Bez připojení ke GitHubu.';
+        }
+      }
+
+      Promise.all([load('docs/plan.json', true), load('docs/ROADMAP.md', false)])
+        .then(([plan, md]) => render(plan, parseRoadmap(md)))
+        .catch((e) => {
+          document.getElementById('timeline').innerHTML =
+            `<div class="err">${esc(e.message)}</div>`;
+        });
+      commits();
+    </script>
+  </body>
+</html>

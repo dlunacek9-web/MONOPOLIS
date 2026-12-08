@@ -25,6 +25,7 @@ Když by něco tato omezení porušilo, zastav se a zeptej se.
 - `src/minigames/` (od Fáze 5) jsou pluginy: `start(context) → Promise<result>`, AI i lidský controller pro každou roli a `autoResolve()`.
 - `src/profile/` je příprava na progresi: úložiště za rozhraním a událost konce partie.
 - Zdroj pravdy o pravidlech a číslech je `docs/GDD.md`, stav prací je v `docs/ROADMAP.md`.
+- Živý plán projektu je `public/plan.html` (na webu `/plan.html`). Odškrtnutí bere z `ROADMAP.md`, modely, kdo co dělá a kontroly z `docs/plan.json`. Po každé fázi nebo kontrole aktualizuj obojí.
 
 ## Konvence
 
