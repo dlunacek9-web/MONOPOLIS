@@ -1,0 +1,459 @@
+{
+  "aktualizovano": "2026-12-08",
+  "poznamka": "Zdroj dat pro stránku plan.html. Odškrtávání úkolů se bere automaticky z docs/ROADMAP.md (nadpis fáze musí začínat textem v poli 'roadmap'). Tady se drží jen to, co v roadmapě není: modely, kdo co dělá, kontroly a pořadí.",
+  "modely": {
+    "opus": {
+      "nazev": "Opus 5.5",
+      "kdy": "Architektura, pravidla v jádře, síť, těžké chyby, plánování a kontrola kódu. Všude, kde chyba bolí nejvíc."
+    },
+    "sonnet": {
+      "nazev": "Sonnet 5.5",
+      "kdy": "Rozhraní, minihry podle hotového návrhu, testy, běžné úpravy a ladění čísel."
+    },
+    "haiku": {
+      "nazev": "Haiku 5.5",
+      "kdy": "Dokumentace, CREDITS, přepis textů podle vzoru, drobné opravy."
+    }
+  },
+  "lide": {
+    "ai": "Claude",
+    "daniel": "Daniel",
+    "spolu": "Spolu"
+  },
+  "faze": [
+    {
+      "id": "f0",
+      "nazev": "Fáze 0: Setup",
+      "roadmap": "Fáze 0",
+      "oblast": "Základy",
+      "model": "sonnet",
+      "cil": "Prázdný projekt, který jde spustit, testovat a sám se nasadí na GitHub Pages.",
+      "ukoly": [
+        {
+          "text": "Vite, TypeScript, ESLint, testy, deploy",
+          "kdo": "ai",
+          "model": "sonnet"
+        },
+        {
+          "text": "CLAUDE.md, GDD a roadmapa z projektového plánu",
+          "kdo": "spolu",
+          "model": "opus"
+        }
+      ]
+    },
+    {
+      "id": "f1",
+      "nazev": "Fáze 1: Pravidla a boti",
+      "roadmap": "Fáze 1",
+      "oblast": "Jádro hry",
+      "model": "opus",
+      "cil": "Celá partie podle klasických pravidel v sólu proti botům ve 2D.",
+      "ukoly": [
+        {
+          "text": "Engine pravidel s testy",
+          "kdo": "ai",
+          "model": "opus"
+        },
+        {
+          "text": "Boti s osobnostmi",
+          "kdo": "ai",
+          "model": "opus"
+        },
+        {
+          "text": "2D rozhraní",
+          "kdo": "ai",
+          "model": "sonnet"
+        },
+        {
+          "text": "Odehrát celou partii a nahlásit chyby",
+          "kdo": "daniel"
+        }
+      ]
+    },
+    {
+      "id": "f2",
+      "nazev": "Fáze 2: 3D město",
+      "roadmap": "Fáze 2",
+      "oblast": "Grafika",
+      "model": "sonnet",
+      "cil": "Deska jako low-poly město na plovoucím ostrově, auta jako figurky.",
+      "ukoly": [
+        {
+          "text": "Three.js scéna, kamera a animace",
+          "kdo": "ai",
+          "model": "sonnet"
+        },
+        {
+          "text": "Vybrat vzhled a schválit",
+          "kdo": "daniel"
+        }
+      ]
+    },
+    {
+      "id": "f3",
+      "nazev": "Fáze 3: Multiplayer",
+      "roadmap": "Fáze 3",
+      "oblast": "Síť",
+      "model": "opus",
+      "cil": "Hra přes odkaz s kamarády, prázdná místa doplní boti.",
+      "ukoly": [
+        {
+          "text": "Trystero, host rozhoduje o stavu",
+          "kdo": "ai",
+          "model": "opus"
+        },
+        {
+          "text": "Lobby a převzetí bota",
+          "kdo": "ai",
+          "model": "sonnet"
+        },
+        {
+          "text": "Test se dvěma počítači",
+          "kdo": "daniel"
+        }
+      ]
+    },
+    {
+      "id": "m1",
+      "nazev": "Mezifáze: Dva režimy",
+      "roadmap": "Mezifáze — Dva režimy",
+      "oblast": "Jádro hry",
+      "model": "opus",
+      "cil": "Klasika pro školní zadání a Next level jako naše satira.",
+      "ukoly": [
+        {
+          "text": "Přepínání sad pravidel a textů",
+          "kdo": "ai",
+          "model": "opus"
+        },
+        {
+          "text": "Plochá klasická deska",
+          "kdo": "ai",
+          "model": "sonnet"
+        }
+      ]
+    },
+    {
+      "id": "f4",
+      "nazev": "Fáze 4: Byznysová vrstva",
+      "roadmap": "Fáze 4",
+      "oblast": "Jádro hry",
+      "model": "opus",
+      "cil": "Černé peníze, praní, úplatky, burza a archetypy.",
+      "ukoly": [
+        {
+          "text": "Nová pravidla v reduceru s testy",
+          "kdo": "ai",
+          "model": "opus"
+        },
+        {
+          "text": "Boti umí nové mechaniky",
+          "kdo": "ai",
+          "model": "opus"
+        },
+        {
+          "text": "Obrazovky burzy a zadní místnosti",
+          "kdo": "ai",
+          "model": "sonnet"
+        }
+      ]
+    },
+    {
+      "id": "f5",
+      "nazev": "Fáze 5: Framework miniher",
+      "roadmap": "Fáze 5",
+      "oblast": "Minihry",
+      "model": "opus",
+      "cil": "Společné rozhraní miniher a první minihra: honička autem.",
+      "ukoly": [
+        {
+          "text": "Rozhraní pluginů a auto-resolve",
+          "kdo": "ai",
+          "model": "opus"
+        },
+        {
+          "text": "Honička autem s fyzikou",
+          "kdo": "ai",
+          "model": "sonnet"
+        }
+      ]
+    },
+    {
+      "id": "m2",
+      "nazev": "Mezifáze: Přestavba rozhraní",
+      "roadmap": "Mezifáze — Přestavba",
+      "oblast": "Rozhraní",
+      "model": "sonnet",
+      "cil": "Režisér scén, kostky, postavy s bublinami a pomalé tempo.",
+      "ukoly": [
+        {
+          "text": "Režisér událostí",
+          "kdo": "ai",
+          "model": "opus"
+        },
+        {
+          "text": "Animace, postavy a vzhled",
+          "kdo": "ai",
+          "model": "sonnet"
+        },
+        {
+          "text": "Říct, co je moc rychlé nebo nečitelné",
+          "kdo": "daniel"
+        }
+      ]
+    },
+    {
+      "id": "f6",
+      "nazev": "Fáze 6: Útěk, aukce, vyjednávání",
+      "roadmap": "Fáze 6",
+      "oblast": "Minihry",
+      "model": "sonnet",
+      "cil": "Útěk z vězení, živá dražba a protinabídky.",
+      "ukoly": [
+        {
+          "text": "Tři nové mechaniky",
+          "kdo": "ai",
+          "model": "sonnet"
+        },
+        {
+          "text": "Blafující boti v dražbě",
+          "kdo": "ai",
+          "model": "opus"
+        }
+      ]
+    },
+    {
+      "id": "f7",
+      "nazev": "Fáze 7: Heisty a Válka gangů",
+      "roadmap": "Fáze 7",
+      "oblast": "Minihry",
+      "model": "sonnet",
+      "cil": "Heist ve stylu Chamtivost a kooperativní tower defense.",
+      "ukoly": [
+        {
+          "text": "Heist na banku a hotel",
+          "kdo": "ai",
+          "model": "sonnet"
+        },
+        {
+          "text": "Válka gangů",
+          "kdo": "ai",
+          "model": "sonnet"
+        },
+        {
+          "text": "Vybrat styl heistu a války",
+          "kdo": "daniel"
+        }
+      ]
+    },
+    {
+      "id": "k1",
+      "typ": "kontrola",
+      "nazev": "Kontrola: stabilita před polishem",
+      "stav": "aktivni",
+      "model": "opus",
+      "cil": "Než se začne leštit, musí být hra rychlá a bez pádů. Oprava rychlosti Války gangů je hotová, teď celkový test.",
+      "ukoly": [
+        {
+          "text": "Dokončit opravu rychlosti Války gangů a CI",
+          "kdo": "ai",
+          "model": "opus",
+          "hotovo": true
+        },
+        {
+          "text": "Code review celé hry (/code-review)",
+          "kdo": "ai",
+          "model": "opus",
+          "hotovo": false
+        },
+        {
+          "text": "3 celé partie v sólu: 1× Klasika, 2× Next level",
+          "kdo": "daniel",
+          "hotovo": false
+        },
+        {
+          "text": "Sepsat seznam věcí, které nebaví nebo nejsou jasné",
+          "kdo": "daniel",
+          "hotovo": false
+        }
+      ]
+    },
+    {
+      "id": "p8",
+      "typ": "plan",
+      "nazev": "Nový podrobný plán Fáze 8",
+      "stav": "dalsi",
+      "model": "opus",
+      "cil": "Z výsledků kontroly udělat přesný plán polishe v plan mode. Bez něj se Fáze 8 rozteče.",
+      "ukoly": [
+        {
+          "text": "Rozpadnout Fázi 8 na úkoly podle playtestu",
+          "kdo": "ai",
+          "model": "opus",
+          "hotovo": false
+        },
+        {
+          "text": "Schválit plán a pořadí",
+          "kdo": "daniel",
+          "hotovo": false
+        }
+      ]
+    },
+    {
+      "id": "f8",
+      "nazev": "Fáze 8: Polish",
+      "roadmap": "Fáze 8",
+      "oblast": "Polish",
+      "model": "sonnet",
+      "cil": "Z hratelné hry udělat hotovou hru: vyvážená, vtipná, se zvukem a návodem.",
+      "poradi": [
+        {
+          "nazev": "1. Vyvážení ekonomiky",
+          "model": "opus",
+          "proc": "Jako první, protože čísla ovlivní karty i tutoriál.",
+          "ukoly": [
+            {
+              "text": "Simulace stovek partií botů, statistika vítězů a délky partie",
+              "kdo": "ai",
+              "model": "opus"
+            },
+            {
+              "text": "Upravit ceny, nájmy a pokuty v GDD i kódu",
+              "kdo": "ai",
+              "model": "sonnet"
+            },
+            {
+              "text": "Zahrát 2 partie a říct, jestli je to fér",
+              "kdo": "daniel"
+            }
+          ],
+          "roadmapPolozka": "Vyvážení"
+        },
+        {
+          "nazev": "2. Satirické karty a texty",
+          "model": "opus",
+          "proc": "Humor a právní čistota potřebují nejsilnější model.",
+          "ukoly": [
+            {
+              "text": "Přepsat karty a hlášky postav v cs.ts",
+              "kdo": "ai",
+              "model": "opus"
+            },
+            {
+              "text": "Kontrola: žádná skutečná jména ani loga",
+              "kdo": "ai",
+              "model": "opus"
+            },
+            {
+              "text": "Vybrat nejvtipnější a vyškrtat trapné",
+              "kdo": "daniel"
+            }
+          ],
+          "roadmapPolozka": "satirických"
+        },
+        {
+          "nazev": "3. Hlavní menu a tutoriál",
+          "model": "sonnet",
+          "proc": "Až po textech a číslech, jinak by se tutoriál přepisoval.",
+          "ukoly": [
+            {
+              "text": "Hlavní menu a nastavení",
+              "kdo": "ai",
+              "model": "sonnet"
+            },
+            {
+              "text": "Interaktivní tutoriál první partie",
+              "kdo": "ai",
+              "model": "sonnet"
+            },
+            {
+              "text": "Dát hru kamarádovi bez vysvětlování a sledovat ho",
+              "kdo": "daniel"
+            }
+          ],
+          "roadmapPolozka": "Hlavní menu"
+        },
+        {
+          "nazev": "4. Zvuky, hudba a efekty",
+          "model": "sonnet",
+          "proc": "Nakonec, přes hotové rozhraní.",
+          "ukoly": [
+            {
+              "text": "Najít CC0 zvuky a hudbu (Kenney, OpenGameArt, Freesound CC0)",
+              "kdo": "ai",
+              "model": "sonnet"
+            },
+            {
+              "text": "Vybrat hudbu, která sedí",
+              "kdo": "daniel"
+            },
+            {
+              "text": "Napojit zvuky na scény, hlasitost v nastavení",
+              "kdo": "ai",
+              "model": "sonnet"
+            },
+            {
+              "text": "Zapsat licence do CREDITS.md",
+              "kdo": "ai",
+              "model": "haiku"
+            }
+          ],
+          "roadmapPolozka": "Zvuky"
+        }
+      ]
+    },
+    {
+      "id": "k2",
+      "typ": "kontrola",
+      "nazev": "Kontrola: verze pro odevzdání",
+      "stav": "pozdeji",
+      "model": "opus",
+      "cil": "Celá hra naostro, sólo i multiplayer, na GitHub Pages.",
+      "ukoly": [
+        {
+          "text": "Multiplayer s 2–3 kamarády přes odkaz",
+          "kdo": "daniel",
+          "hotovo": false
+        },
+        {
+          "text": "Opravit, co se rozbije v síti",
+          "kdo": "ai",
+          "model": "opus",
+          "hotovo": false
+        },
+        {
+          "text": "Code review a výkon na slabším notebooku",
+          "kdo": "ai",
+          "model": "opus",
+          "hotovo": false
+        }
+      ]
+    },
+    {
+      "id": "od",
+      "typ": "odevzdani",
+      "nazev": "Odevzdání do školy",
+      "stav": "pozdeji",
+      "model": "haiku",
+      "cil": "Odkaz na hru, video a krátký popis.",
+      "ukoly": [
+        {
+          "text": "README s odkazem, ovládáním a licencemi",
+          "kdo": "ai",
+          "model": "haiku",
+          "hotovo": false
+        },
+        {
+          "text": "Natočit video max 1 minuta s komentářem",
+          "kdo": "daniel",
+          "hotovo": false
+        },
+        {
+          "text": "Screen plánu a odkaz odevzdat",
+          "kdo": "daniel",
+          "hotovo": false
+        }
+      ]
+    }
+  ]
+}
